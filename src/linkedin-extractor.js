@@ -84,8 +84,19 @@
   }
   function sduiDetail(root, url) {
     const routeId = S.linkedinJobId(url);
-    for (const body of root.querySelectorAll('[id^="JobDetails_AboutTheJob_"]')) {
-      const id = body.id.match(/^JobDetails_AboutTheJob_(\d+)$/)?.[1];
+    const bodies = new Set(root.querySelectorAll('[id^="JobDetails_AboutTheJob_"]'));
+    // Recent SDUI no longer exposes job-specific component IDs. Scope the
+    // semantic section locally; never treat the company description as the JD.
+    for (const heading of root.querySelectorAll('h2')) {
+      if (text(heading).toLowerCase() !== 'about the job' || heading.closest('[id^="JobDetails_AboutTheJob_"]')) continue;
+      let section = heading.parentElement;
+      while (section && section !== root.body && section !== root.documentElement) {
+        if (section.querySelector('[data-testid="expandable-text-box"]')) { bodies.add(section); break; }
+        section = section.parentElement;
+      }
+    }
+    for (const body of bodies) {
+      const id = body.id.match(/^JobDetails_AboutTheJob_(\d+)$/)?.[1] || routeId;
       const description = body;
       if (!body.querySelector('[data-testid="expandable-text-box"]')) continue;
       if (!id || (routeId && routeId !== id) || !visible(description) || !text(description)) continue;

@@ -1,5 +1,7 @@
 # EasySeek
 
+Version 1.7.1 restores LinkedIn job actions for SDUI pages without job-specific detail component IDs, using the local About the job section and matching title-link identity.
+
 A lightweight Manifest V3 Chrome extension for SEEK New Zealand and LinkedIn Jobs browsing. It remembers which jobs you viewed and lets you mark opportunities **Saved** or **Skip**, and track **Applied / Interview / Offered / Rejected**, while keeping each site's own search and detail UI.
 
 Plain JavaScript and CSS, no build step or dependencies. Browsing memory stays in `chrome.storage.local` in this Chrome profile. No backend is required. An optional, disabled-by-default Career Workspace handoff sends explicitly Saved/Applied jobs to a configured localhost tracker. There are no accounts, cloud sync, analytics, crawling, application automation, or outreach messages. Full job descriptions are never stored in extension memory. Copy JD and .md download are generated only on request from the current page. Memory offers an explicit local applications CSV download. There is no Career Ops integration, JSON export, sync, automated analysis, or Sankey diagram.

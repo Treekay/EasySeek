@@ -44,6 +44,11 @@ const assert = (condition, message) => { if (!condition) throw new Error(message
   const extracted = realDetail(document, 'https://www.linkedin.com/jobs/search-results/?currentJobId=123&trackingId=x');
   assert(extracted.job.title === 'Engineer' && extracted.job.company === 'Example' && extracted.job.location === 'Auckland, New Zealand', 'SDUI metadata');
   assert(extracted.job.description.includes('Final requirement') && !extracted.job.description.includes('Company description') && !extracted.job.description.includes('more'), 'full JD including lists, no company or controls');
+  const originalId = body.id;
+  body.removeAttribute('id'); body.removeAttribute('componentkey');
+  assert(realDetail(document, 'https://www.linkedin.com/jobs/search-results/?currentJobId=123')?.job.title === 'Engineer', 'SDUI without component IDs');
+  assert(realDetail(document, 'https://www.linkedin.com/jobs/search-results/?currentJobId=999') === null, 'semantic section rejects stale title ID');
+  body.id = originalId; body.setAttribute('componentkey', originalId);
   const loadedBody = body.innerHTML;
   body.innerHTML = '<h2>About the job</h2><span data-testid="expandable-text-box"></span>';
   assert(realDetail(document, 'https://www.linkedin.com/jobs/search-results/?currentJobId=123') === null, 'empty loading body rejected');
